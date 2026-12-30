@@ -1,8 +1,8 @@
 :root {
   color-scheme: dark;
 
-  --font-jp: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic",
-    sans-serif;
+  --font-jp:
+    "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-en: "Inter", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
 
   /* Dark theme colors */

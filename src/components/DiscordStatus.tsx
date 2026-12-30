@@ -176,7 +176,9 @@ export default function DiscordStatus() {
 
         if (message.op === 1) {
           attempt = 0;
-          const hello = message.d as { heartbeat_interval?: number } | undefined;
+          const hello = message.d as
+            | { heartbeat_interval?: number }
+            | undefined;
           const interval = Number(hello?.heartbeat_interval) || 30000;
           clearHeartbeat();
 
@@ -260,7 +262,10 @@ export default function DiscordStatus() {
   }
 
   return (
-    <section className="section section--discord" aria-labelledby="discord-label">
+    <section
+      className="section section--discord"
+      aria-labelledby="discord-label"
+    >
       <h2 className="section-label" id="discord-label">
         DISCORD STATUS
       </h2>

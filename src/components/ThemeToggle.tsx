@@ -11,7 +11,9 @@ function readStoredTheme(): Theme {
   } catch {
     // Storage can be unavailable in privacy-restricted contexts.
   }
-  return (document.documentElement.dataset.theme as Theme | undefined) ?? "dark";
+  return (
+    (document.documentElement.dataset.theme as Theme | undefined) ?? "dark"
+  );
 }
 
 function applyTheme(theme: Theme) {
