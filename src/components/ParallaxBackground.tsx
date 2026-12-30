@@ -119,12 +119,19 @@ export default function ParallaxBackground() {
     <div className="background" aria-hidden="true">
       <div className="bg-photo" ref={photoRef}>
         <img
-          className="bg-photo__image"
+          className="bg-photo__image bg-photo__image--dark"
           src="/bg.avif"
           alt=""
           draggable={false}
           decoding="async"
           fetchPriority="high"
+        />
+        <img
+          className="bg-photo__image bg-photo__image--light"
+          src="/bg-light.avif"
+          alt=""
+          draggable={false}
+          decoding="async"
         />
       </div>
       <div className="bg-scrim bg-scrim--dark" />

@@ -281,6 +281,8 @@ a {
 }
 
 .bg-photo__image {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -288,6 +290,23 @@ a {
   object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
+  transition: opacity 280ms ease-in-out;
+}
+
+.bg-photo__image--dark {
+  opacity: 1;
+}
+
+.bg-photo__image--light {
+  opacity: 0;
+}
+
+:root[data-theme="light"] .bg-photo__image--dark {
+  opacity: 0;
+}
+
+:root[data-theme="light"] .bg-photo__image--light {
+  opacity: 1;
 }
 
 .bg-scrim {
@@ -313,9 +332,9 @@ a {
 .bg-scrim--light {
   background: linear-gradient(
     180deg,
-    rgba(251, 248, 255, 0.72) 0%,
-    rgba(251, 248, 255, 0.88) 40%,
-    rgba(248, 244, 255, 0.98) 75%,
+    rgba(251, 248, 255, 0.26) 0%,
+    rgba(251, 248, 255, 0.44) 40%,
+    rgba(248, 244, 255, 0.74) 75%,
     rgb(248, 244, 255) 100%
   );
   opacity: 0;
@@ -384,9 +403,9 @@ a {
   .bg-scrim--light {
     background: linear-gradient(
       180deg,
-      rgba(251, 248, 255, 0.72) 0%,
-      rgba(251, 248, 255, 0.88) 40%,
-      rgba(248, 244, 255, 0.98) 78%,
+      rgba(251, 248, 255, 0.26) 0%,
+      rgba(251, 248, 255, 0.44) 40%,
+      rgba(248, 244, 255, 0.74) 78%,
       rgb(248, 244, 255) 100%
     );
   }
