@@ -1,9 +1,7 @@
 ---
-import "../styles/global.css";
 import DiscordStatus from "../components/DiscordStatus";
 import Icon from "../components/Icon.astro";
-import ParallaxBackground from "../components/ParallaxBackground";
-import ThemeToggle from "../components/ThemeToggle";
+import Layout from "../layouts/Layout.astro";
 
 const socials = [
   {
@@ -27,116 +25,51 @@ const socials = [
     href: "https://x.com/n2gm_vrc",
   },
 ] as const;
-
-const sourceUrl = "https://github.com/na2gumo/na2gumo.pages.dev";
 ---
 
-<!doctype html>
-<html lang="ja" data-theme="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>
-      (function () {
-        var theme = "dark";
-        try {
-          var stored = window.localStorage.getItem("theme");
-          if (stored === "light" || stored === "dark") theme = stored;
-        } catch (error) {}
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.style.colorScheme = theme;
-      })();
-    </script>
-    <title>なつぐも</title>
-    <meta name="description" content="なつぐものプロフィールページ" />
-    <meta name="theme-color" content="#080510" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="なつぐも" />
-    <meta property="og:description" content="なつぐものプロフィールページ" />
-    <meta property="og:url" content="https://na2gumo.pages.dev/" />
-    <meta property="og:image" content="https://na2gumo.pages.dev/banner.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://na2gumo.pages.dev/banner.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <ParallaxBackground client:load />
-    <div class="page">
-      <header class="site-header">
-        <ThemeToggle client:load />
-      </header>
-
-      <main class="site-main">
-        <section class="hero" aria-label="プロフィール">
-          <div class="avatar">
-            <div class="avatar-glow" aria-hidden="true">
-              <span class="avatar-glow__layer avatar-glow__layer--dark"></span>
-              <span class="avatar-glow__layer avatar-glow__layer--light"></span>
-            </div>
-            <img
-              class="avatar-photo"
-              src="/me.avif"
-              alt="なつぐも"
-              width="160"
-              height="160"
-              draggable="false"
-            />
-          </div>
-          <h1 class="name">なつぐも</h1>
-          <p class="aka">na2gumo, na2zora</p>
-        </section>
-
-        <section class="section section--links" aria-labelledby="links-label">
-          <h2 class="section-label" id="links-label">Links</h2>
-          <ul class="social-row">
-            {
-              socials.map((social) => (
-                <li class="social-item">
-                  <a
-                    class="social-link"
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${social.label} を新しいタブで開く`}
-                  >
-                    <span class="social-button">
-                      <Icon name={social.icon} size={26} />
-                    </span>
-                    <span class="social-label">{social.label}</span>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </section>
-
-        <DiscordStatus client:idle />
-      </main>
-
-      <footer class="site-footer">
-        <p class="footer-copy">© 2026 なつぐも</p>
-        <a
-          class="footer-link"
-          href={sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub でソースコードを読む"
-        >
-          <Icon name="code" size={16} class="footer-icon footer-icon--code" />
-          <span>Read source</span>
-          <Icon
-            name="arrow-up-right"
-            size={14}
-            class="footer-icon footer-icon--arrow"
-          />
-        </a>
-      </footer>
+<Layout>
+  <section class="hero" aria-label="プロフィール">
+    <div class="avatar">
+      <div class="avatar-glow" aria-hidden="true">
+        <span class="avatar-glow__layer avatar-glow__layer--dark"></span>
+        <span class="avatar-glow__layer avatar-glow__layer--light"></span>
+      </div>
+      <img
+        class="avatar-photo"
+        src="/me.avif"
+        alt="なつぐも"
+        width="160"
+        height="160"
+        draggable="false"
+      />
     </div>
-  </body>
-</html>
+    <h1 class="name">なつぐも</h1>
+    <p class="aka">na2gumo, na2zora</p>
+  </section>
+
+  <section class="section section--links" aria-labelledby="links-label">
+    <h2 class="section-label" id="links-label">Links</h2>
+    <ul class="social-row">
+      {
+        socials.map((social) => (
+          <li class="social-item">
+            <a
+              class="social-link"
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${social.label} を新しいタブで開く`}
+            >
+              <span class="social-button">
+                <Icon name={social.icon} size={26} />
+              </span>
+              <span class="social-label">{social.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <DiscordStatus client:idle />
+</Layout>

@@ -49,6 +49,16 @@
 
   --focus: #a78bfa;
 
+  --nav-link: #d6d3e8;
+  --nav-link-hover: #ffffff;
+  --nav-link-active: #c4b5fd;
+  --nav-hover-fill: rgba(255, 255, 255, 0.07);
+  --nav-active-fill: rgba(196, 181, 253, 0.12);
+  --menu-fill: rgba(12, 8, 22, 0.92);
+  --menu-stroke: rgba(255, 255, 255, 0.1);
+  --menu-link: #e2e8f0;
+  --menu-toggle-icon: #f1f5f9;
+
   --avatar-glow-1: #b39286;
   --avatar-glow-2: #835363;
   --avatar-glow-3: #514148;
@@ -86,6 +96,9 @@
   --discord-height: 160px;
   --discord-label-margin: 23px;
   --discord-card-margin-top: 16px;
+
+  --page-title-size: 44px;
+  --page-title-lh: 56px;
 
   --bg-photo-h: 792px;
   --bg-scrim-h: 792px;
@@ -140,6 +153,16 @@
 
   --focus: #7c3aed;
 
+  --nav-link: #4c3a6b;
+  --nav-link-hover: #1e1233;
+  --nav-link-active: #6d28d9;
+  --nav-hover-fill: rgba(109, 40, 217, 0.07);
+  --nav-active-fill: rgba(109, 40, 217, 0.1);
+  --menu-fill: rgba(248, 244, 255, 0.94);
+  --menu-stroke: rgba(109, 40, 217, 0.12);
+  --menu-link: #3b2a5a;
+  --menu-toggle-icon: #2e1065;
+
   --avatar-glow-1: #d6c5be;
   --avatar-glow-2: #b08291;
   --avatar-glow-3: #846a75;
@@ -179,6 +202,9 @@
     --discord-height: 160px;
     --discord-label-margin: 23px;
     --discord-card-margin-top: 16px;
+
+    --page-title-size: 34px;
+    --page-title-lh: 44px;
 
     --bg-photo-h: 640px;
     --bg-scrim-h: 628px;
@@ -374,7 +400,8 @@ a {
   flex: none;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 16px;
   height: var(--header-h);
   padding: 1px var(--header-pad-x) 0;
   border-bottom: 1px solid var(--header-border);
@@ -401,6 +428,210 @@ a {
   width: 100%;
   padding-top: var(--main-pad-top);
   padding-bottom: var(--main-pad-bottom);
+}
+
+/* Header navigation */
+
+.header-nav {
+  display: flex;
+  align-items: center;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 12px;
+  color: var(--nav-link);
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.6px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.site-nav__link:hover {
+  background-color: var(--nav-hover-fill);
+  color: var(--nav-link-hover);
+}
+
+.site-nav__link[aria-current="page"] {
+  background-color: var(--nav-active-fill);
+  color: var(--nav-link-active);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.site-nav__link:focus-visible,
+.menu-toggle:focus-visible,
+.mobile-menu__link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.menu-toggle__bar {
+  position: absolute;
+  left: 12px;
+  width: 20px;
+  height: 1.5px;
+  border-radius: 2px;
+  background-color: var(--menu-toggle-icon);
+  transition:
+    top 220ms ease,
+    transform 220ms ease;
+}
+
+.menu-toggle__bar--top {
+  top: 18px;
+}
+
+.menu-toggle__bar--bottom {
+  top: 25px;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar--top {
+  top: 21.5px;
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar--bottom {
+  top: 21.5px;
+  transform: rotate(-45deg);
+}
+
+@keyframes menu-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .site-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    position: relative;
+    display: block;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--toggle-stroke);
+    border-radius: 14px;
+    background-color: var(--toggle-fill);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .menu-toggle:hover {
+    background-color: var(--toggle-fill-hover);
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    padding: 12px var(--header-pad-x) 20px;
+    border-bottom: 1px solid var(--menu-stroke);
+    background-color: var(--menu-fill);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    animation: menu-fade-in 180ms ease-out;
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobile-menu__link {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: var(--menu-link);
+    font-family: var(--font-en);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22px;
+    letter-spacing: 0.6px;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-menu__link:hover {
+    background-color: var(--nav-hover-fill);
+  }
+
+  .mobile-menu__link[aria-current="page"] {
+    background-color: var(--nav-active-fill);
+    color: var(--nav-link-active);
+  }
+}
+
+/* Subpage placeholder content */
+
+.page-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(var(--section-width), calc(100% - 40px));
+  margin: auto 0;
+  text-align: center;
+}
+
+.page-title {
+  margin: 0;
+  color: var(--name);
+  font-family: var(--font-en);
+  font-size: var(--page-title-size);
+  font-weight: 600;
+  line-height: var(--page-title-lh);
+  letter-spacing: 1px;
+}
+
+.page-placeholder {
+  margin: 0;
+  color: var(--aka);
+  font-family: var(--font-jp);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
 }
 
 /* Theme toggle */
@@ -897,6 +1128,13 @@ a {
 
 .theme-dissolve body,
 .theme-dissolve .site-header,
+.theme-dissolve .site-nav__link,
+.theme-dissolve .menu-toggle,
+.theme-dissolve .menu-toggle__bar,
+.theme-dissolve .mobile-menu,
+.theme-dissolve .mobile-menu__link,
+.theme-dissolve .page-title,
+.theme-dissolve .page-placeholder,
 .theme-dissolve .site-footer,
 .theme-dissolve .footer-copy,
 .theme-dissolve .footer-link,

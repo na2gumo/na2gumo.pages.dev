@@ -1,0 +1,91 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Icon from "../components/Icon.astro";
+import ParallaxBackground from "../components/ParallaxBackground";
+import ThemeToggle from "../components/ThemeToggle";
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title = "なつぐも",
+  description = "なつぐものプロフィールページ",
+  path = "/",
+} = Astro.props;
+
+const pageTitle = path === "/" ? title : `${title} | なつぐも`;
+const pageUrl = `https://na2gumo.pages.dev${path}`;
+const sourceUrl = "https://github.com/na2gumo/na2gumo.pages.dev";
+---
+
+<!doctype html>
+<html lang="ja" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = window.localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") theme = stored;
+        } catch (error) {}
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#080510" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content="https://na2gumo.pages.dev/banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://na2gumo.pages.dev/banner.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <ParallaxBackground client:load />
+    <div class="page">
+      <header class="site-header">
+        <Header />
+        <ThemeToggle client:load />
+      </header>
+
+      <main class="site-main">
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <p class="footer-copy">© 2026 なつぐも</p>
+        <a
+          class="footer-link"
+          href={sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub でソースコードを読む"
+        >
+          <Icon name="code" size={16} class="footer-icon footer-icon--code" />
+          <span>Read source</span>
+          <Icon
+            name="arrow-up-right"
+            size={14}
+            class="footer-icon footer-icon--arrow"
+          />
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>

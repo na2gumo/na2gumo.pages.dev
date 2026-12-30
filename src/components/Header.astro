@@ -1,0 +1,105 @@
+---
+const navItems = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "About", href: "/about" },
+] as const;
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+---
+
+<div class="header-nav">
+  <nav class="site-nav" aria-label="メインナビゲーション">
+    <ul class="site-nav__list">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              class="site-nav__link"
+              href={item.href}
+              aria-current={currentPath === item.href ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <button
+    type="button"
+    class="menu-toggle"
+    aria-label="メニューを開く"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+  >
+    <span class="menu-toggle__bar menu-toggle__bar--top" aria-hidden="true"
+    ></span>
+    <span class="menu-toggle__bar menu-toggle__bar--bottom" aria-hidden="true"
+    ></span>
+  </button>
+
+  <nav
+    id="mobile-menu"
+    class="mobile-menu"
+    aria-label="モバイルナビゲーション"
+    hidden
+  >
+    <ul class="mobile-menu__list">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              class="mobile-menu__link"
+              href={item.href}
+              aria-current={currentPath === item.href ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const menu = document.querySelector<HTMLElement>("#mobile-menu");
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute(
+        "aria-label",
+        open ? "メニューを閉じる" : "メニューを開く",
+      );
+      menu.hidden = !open;
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    window
+      .matchMedia("(min-width: 768px)")
+      .addEventListener("change", (event) => {
+        if (event.matches) setOpen(false);
+      });
+  }
+</script>
