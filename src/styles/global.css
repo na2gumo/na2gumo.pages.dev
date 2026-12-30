@@ -1,0 +1,930 @@
+:root {
+  color-scheme: dark;
+
+  --font-jp: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic",
+    sans-serif;
+  --font-en: "Inter", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+
+  /* Dark theme colors */
+  --bg: #080510;
+  --name: #ffffff;
+  --aka: #d8c9f5;
+  --section-label: #c4b5fd;
+  --divider: rgba(255, 255, 255, 0.08);
+  --header-border: rgba(255, 255, 255, 0.08);
+  --footer-border: rgba(255, 255, 255, 0.08);
+
+  --social-fill: rgba(255, 255, 255, 0.07);
+  --social-fill-hover: rgba(255, 255, 255, 0.11);
+  --social-stroke: rgba(255, 255, 255, 0.16);
+  --social-icon: #f8fafc;
+  --social-label: #d6d3e8;
+  --social-shadow: rgba(0, 0, 0, 0.4);
+
+  --toggle-fill: rgba(255, 255, 255, 0.06);
+  --toggle-fill-hover: rgba(255, 255, 255, 0.09);
+  --toggle-stroke: rgba(255, 255, 255, 0.18);
+  --knob: #f0abfc;
+  --toggle-sun: rgba(255, 255, 255, 0.45);
+  --toggle-moon: #2a0a4a;
+
+  --card-fill: rgba(255, 255, 255, 0.06);
+  --card-stroke: rgba(255, 255, 255, 0.14);
+  --card-shadow: rgba(5, 2, 12, 0.8);
+  --ring: #1b1827;
+
+  --presence-online: #4ade80;
+  --presence-idle: #fbbf24;
+  --presence-dnd: #f87171;
+  --presence-offline: #94a3b8;
+
+  --service: #a5b4fc;
+  --status-text: #f8fafc;
+  --activity: #aeb5cb;
+  --activity-icon: #a5b4fc;
+
+  --footer-copy: #a1a1c2;
+  --footer-link: #f1f5f9;
+  --footer-icon: #e2e8f0;
+
+  --focus: #a78bfa;
+
+  --avatar-glow-1: #f9a8d4;
+  --avatar-glow-2: #a78bfa;
+  --avatar-glow-3: #22d3ee;
+
+  /* Desktop layout */
+  --header-h: 72px;
+  --header-pad-x: 40px;
+  --footer-h: 80px;
+  --footer-pad-x: 40px;
+  --footer-copy-ls: 0.3px;
+
+  --main-pad-top: 78px;
+  --main-pad-bottom: 36px;
+  --hero-margin-bottom: 84px;
+  --name-margin-top: 18px;
+  --name-size: 56px;
+  --name-lh: 80px;
+  --name-ls: 2px;
+  --aka-margin-top: 12px;
+  --aka-size: 18px;
+  --aka-lh: 24px;
+  --aka-ls: 1.2px;
+
+  --avatar-size: 180px;
+  --avatar-photo-size: 160px;
+  --avatar-blur: 46px;
+
+  --section-width: 720px;
+  --links-height: 150px;
+  --links-label-margin: 25px;
+  --social-row-margin: 20px;
+  --social-gap: 24px;
+  --links-margin-bottom: 38px;
+  --discord-height: 160px;
+  --discord-label-margin: 23px;
+  --discord-card-margin-top: 16px;
+
+  --bg-photo-h: 792px;
+  --bg-scrim-h: 792px;
+  --glow-size: 560px;
+  --glow-top: -16px;
+  --glow-left: calc(50% - 280px);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f8f4ff;
+  --name: #1e1233;
+  --aka: #4c3a6b;
+  --section-label: #6d28d9;
+  --divider: rgba(59, 7, 100, 0.08);
+  --header-border: rgba(46, 16, 101, 0.08);
+  --footer-border: rgba(59, 7, 100, 0.08);
+
+  --social-fill: rgba(255, 255, 255, 0.78);
+  --social-fill-hover: rgba(255, 255, 255, 0.95);
+  --social-stroke: rgba(109, 40, 217, 0.18);
+  --social-icon: #2e1065;
+  --social-label: #3b2a5a;
+  --social-shadow: rgba(76, 29, 149, 0.141);
+
+  --toggle-fill: rgba(255, 255, 255, 0.7);
+  --toggle-fill-hover: rgba(255, 255, 255, 0.9);
+  --toggle-stroke: rgba(109, 40, 217, 0.2);
+  --knob: #7c3aed;
+  --toggle-sun: #ffffff;
+  --toggle-moon: rgba(45, 15, 100, 0.4);
+
+  --card-fill: rgba(255, 255, 255, 0.85);
+  --card-stroke: rgba(109, 40, 217, 0.12);
+  --card-shadow: rgba(76, 29, 149, 0.149);
+  --ring: #fdfbff;
+
+  --presence-online: #16a34a;
+  --presence-idle: #d97706;
+  --presence-dnd: #dc2626;
+  --presence-offline: #64748b;
+
+  --service: #6d28d9;
+  --status-text: #1e1233;
+  --activity: #5e5178;
+  --activity-icon: #6d28d9;
+
+  --footer-copy: #4c3a6b;
+  --footer-link: #2e1065;
+  --footer-icon: #2e1065;
+
+  --focus: #7c3aed;
+
+  --avatar-glow-1: #f472b6;
+  --avatar-glow-2: #8b5cf6;
+  --avatar-glow-3: #06b6d4;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 64px;
+    --header-pad-x: 20px;
+    --footer-h: 84px;
+    --footer-pad-x: 20px;
+    --footer-copy-ls: 0.2px;
+
+    --main-pad-top: 45px;
+    --main-pad-bottom: 40px;
+    --hero-margin-bottom: 48px;
+    --name-margin-top: 17px;
+    --name-size: 40px;
+    --name-lh: 56px;
+    --name-ls: 1.6px;
+    --aka-margin-top: 6px;
+    --aka-size: 15px;
+    --aka-lh: 22px;
+    --aka-ls: 0.8px;
+
+    --avatar-size: 126px;
+    --avatar-photo-size: 112px;
+    --avatar-blur: 32px;
+
+    --section-width: 720px;
+    --links-height: 144px;
+    --links-label-margin: 23px;
+    --social-row-margin: 18px;
+    --social-gap: 20px;
+    --links-margin-bottom: 32px;
+    --discord-height: 160px;
+    --discord-label-margin: 23px;
+    --discord-card-margin-top: 16px;
+
+    --bg-photo-h: 640px;
+    --bg-scrim-h: 628px;
+    --glow-size: 300px;
+    --glow-top: -64px;
+    --glow-left: calc(50% - 150px);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--name);
+  font-family: var(--font-jp);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+astro-island {
+  display: contents;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* Background layers */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-photo {
+  position: absolute;
+  top: -16px;
+  left: -24px;
+  width: calc(100% + 48px);
+  height: var(--bg-photo-h);
+  will-change: transform;
+}
+
+.bg-photo__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.bg-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--bg-scrim-h);
+  transition: opacity 280ms ease-in-out;
+}
+
+.bg-scrim--dark {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 5, 16, 0.3) 0%,
+    rgba(8, 5, 16, 0.62) 36%,
+    rgba(8, 5, 16, 0.92) 70%,
+    rgb(8, 5, 16) 100%
+  );
+  opacity: 1;
+}
+
+.bg-scrim--light {
+  background: linear-gradient(
+    180deg,
+    rgba(251, 248, 255, 0.72) 0%,
+    rgba(251, 248, 255, 0.88) 40%,
+    rgba(248, 244, 255, 0.98) 75%,
+    rgb(248, 244, 255) 100%
+  );
+  opacity: 0;
+}
+
+:root[data-theme="light"] .bg-scrim--dark {
+  opacity: 0;
+}
+
+:root[data-theme="light"] .bg-scrim--light {
+  opacity: 1;
+}
+
+.bg-glow-layer {
+  position: absolute;
+  top: var(--glow-top);
+  left: var(--glow-left);
+  width: var(--glow-size);
+  height: var(--glow-size);
+  will-change: transform;
+}
+
+.bg-glow {
+  position: absolute;
+  inset: 0;
+  transition: opacity 280ms ease-in-out;
+}
+
+.bg-glow--dark {
+  background: radial-gradient(
+    circle closest-side,
+    rgba(168, 85, 247, 0.4) 0%,
+    rgba(168, 85, 247, 0) 100%
+  );
+  opacity: 1;
+}
+
+.bg-glow--light {
+  background: radial-gradient(
+    circle closest-side,
+    rgba(216, 180, 254, 0.5) 0%,
+    rgba(216, 180, 254, 0) 100%
+  );
+  opacity: 0;
+}
+
+:root[data-theme="light"] .bg-glow--dark {
+  opacity: 0;
+}
+
+:root[data-theme="light"] .bg-glow--light {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .bg-scrim--dark {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 5, 16, 0.3) 0%,
+      rgba(8, 5, 16, 0.62) 40%,
+      rgba(8, 5, 16, 0.92) 78%,
+      rgb(8, 5, 16) 100%
+    );
+  }
+
+  .bg-scrim--light {
+    background: linear-gradient(
+      180deg,
+      rgba(251, 248, 255, 0.72) 0%,
+      rgba(251, 248, 255, 0.88) 40%,
+      rgba(248, 244, 255, 0.98) 78%,
+      rgb(248, 244, 255) 100%
+    );
+  }
+}
+
+/* Page shell */
+
+.page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: var(--header-h);
+  padding: 1px var(--header-pad-x) 0;
+  border-bottom: 1px solid var(--header-border);
+}
+
+.site-footer {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--footer-h);
+  padding: 0 var(--footer-pad-x);
+  border-top: 1px solid var(--footer-border);
+}
+
+.site-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-top: var(--main-pad-top);
+  padding-bottom: var(--main-pad-bottom);
+}
+
+/* Theme toggle */
+
+.theme-toggle {
+  position: relative;
+  display: block;
+  width: 68px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--toggle-stroke);
+  border-radius: 999px;
+  background-color: var(--toggle-fill);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--toggle-fill-hover);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  z-index: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--knob);
+  transform: translateX(32px);
+  transition:
+    transform 280ms ease-in-out,
+    background-color 280ms ease-in-out;
+}
+
+:root[data-theme="light"] .toggle-knob {
+  transform: translateX(0);
+}
+
+.toggle-icon {
+  position: absolute;
+  top: 8px;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.toggle-icon--sun {
+  left: 8px;
+  color: var(--toggle-sun);
+}
+
+.toggle-icon--moon {
+  right: 8px;
+  color: var(--toggle-moon);
+}
+
+/* Hero */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: auto;
+  margin-bottom: var(--hero-margin-bottom);
+}
+
+.avatar {
+  position: relative;
+  flex: none;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+}
+
+.avatar-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  filter: blur(var(--avatar-blur));
+  pointer-events: none;
+}
+
+.avatar-glow__layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transition: opacity 280ms ease-in-out;
+}
+
+.avatar-glow__layer--dark {
+  background: linear-gradient(135deg, #f9a8d4 0%, #a78bfa 50%, #22d3ee 100%);
+  opacity: 1;
+}
+
+.avatar-glow__layer--light {
+  background: linear-gradient(135deg, #f472b6 0%, #8b5cf6 50%, #06b6d4 100%);
+  opacity: 0;
+}
+
+:root[data-theme="light"] .avatar-glow__layer--dark {
+  opacity: 0;
+}
+
+:root[data-theme="light"] .avatar-glow__layer--light {
+  opacity: 1;
+}
+
+.avatar-photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: var(--avatar-photo-size);
+  height: var(--avatar-photo-size);
+  max-width: none;
+  border-radius: 50%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.name {
+  margin: var(--name-margin-top) 0 0;
+  color: var(--name);
+  font-family: var(--font-jp);
+  font-size: var(--name-size);
+  font-weight: 600;
+  line-height: var(--name-lh);
+  letter-spacing: var(--name-ls);
+  text-align: center;
+}
+
+.aka {
+  margin: var(--aka-margin-top) 0 0;
+  color: var(--aka);
+  font-family: var(--font-en);
+  font-size: var(--aka-size);
+  font-weight: 500;
+  line-height: var(--aka-lh);
+  letter-spacing: var(--aka-ls);
+  text-align: center;
+}
+
+/* Sections */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(var(--section-width), calc(100% - 40px));
+  border-top: 1px solid var(--divider);
+}
+
+.section--links {
+  height: var(--links-height);
+  margin-bottom: var(--links-margin-bottom);
+}
+
+.section--discord {
+  height: var(--discord-height);
+  margin-bottom: auto;
+}
+
+.section-label {
+  margin: var(--links-label-margin) 0 0;
+  color: var(--section-label);
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.section--discord .section-label {
+  margin-top: var(--discord-label-margin);
+}
+
+/* Social links */
+
+.social-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--social-gap);
+  height: 86px;
+  margin: var(--social-row-margin) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-item {
+  flex: none;
+  width: 60px;
+}
+
+.social-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.social-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--social-stroke);
+  border-radius: 20px;
+  background-color: var(--social-fill);
+  box-shadow: 0 8px 24px -8px var(--social-shadow);
+  color: var(--social-icon);
+  transition:
+    transform 180ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.social-button svg {
+  display: block;
+  flex: none;
+}
+
+.social-link:hover .social-button {
+  background-color: var(--social-fill-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px var(--social-shadow);
+}
+
+.social-link:active .social-button {
+  transform: translateY(0);
+}
+
+.social-link:focus-visible {
+  outline: none;
+}
+
+.social-link:focus-visible .social-button {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.social-label {
+  display: block;
+  color: var(--social-label);
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.3px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Discord status card */
+
+.discord-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 440px;
+  max-width: 100%;
+  height: 100px;
+  margin-top: var(--discord-card-margin-top);
+  padding: 16px 20px;
+  border: 1px solid var(--card-stroke);
+  border-radius: 24px;
+  background-color: var(--card-fill);
+  box-shadow: 0 16px 40px -8px var(--card-shadow);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.discord-card[data-status="online"] {
+  --presence: var(--presence-online);
+}
+
+.discord-card[data-status="idle"] {
+  --presence: var(--presence-idle);
+}
+
+.discord-card[data-status="dnd"] {
+  --presence: var(--presence-dnd);
+}
+
+.discord-card[data-status="offline"] {
+  --presence: var(--presence-offline);
+}
+
+.discord-avatar {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 68px;
+}
+
+.discord-avatar__photo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  max-width: none;
+  border-radius: 50%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.presence-ring {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--ring);
+}
+
+.presence-core {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--presence);
+}
+
+.discord-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.discord-service {
+  color: var(--service);
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+}
+
+.discord-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+}
+
+.status-dot {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.status-dot__halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--presence);
+  opacity: 0.25;
+}
+
+.status-dot__core {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--presence);
+}
+
+.discord-status {
+  color: var(--status-text);
+  font-family: var(--font-jp);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.discord-activity {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 16px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.discord-activity__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--activity-icon);
+}
+
+.discord-activity__text {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--activity);
+  font-family: var(--font-jp);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Footer */
+
+.footer-copy {
+  margin: 0;
+  color: var(--footer-copy);
+  font-family: var(--font-jp);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: var(--footer-copy-ls);
+  white-space: nowrap;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--footer-link);
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 180ms ease;
+}
+
+.footer-link:hover {
+  opacity: 0.78;
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.footer-icon {
+  display: block;
+  flex: none;
+  color: var(--footer-icon);
+}
+
+.footer-icon--arrow {
+  transform: translateY(0.5px);
+}
+
+/* 280ms dissolve between light and dark themes */
+
+.theme-dissolve body,
+.theme-dissolve .site-header,
+.theme-dissolve .site-footer,
+.theme-dissolve .footer-copy,
+.theme-dissolve .footer-link,
+.theme-dissolve .footer-icon,
+.theme-dissolve .theme-toggle,
+.theme-dissolve .toggle-knob,
+.theme-dissolve .toggle-icon,
+.theme-dissolve .name,
+.theme-dissolve .aka,
+.theme-dissolve .section-label,
+.theme-dissolve .social-button,
+.theme-dissolve .social-button svg,
+.theme-dissolve .social-label,
+.theme-dissolve .discord-card,
+.theme-dissolve .discord-service,
+.theme-dissolve .discord-status,
+.theme-dissolve .discord-activity__icon,
+.theme-dissolve .discord-activity__text,
+.theme-dissolve .presence-ring,
+.theme-dissolve .presence-core,
+.theme-dissolve .status-dot__halo,
+.theme-dissolve .status-dot__core {
+  transition:
+    background-color 280ms ease-in-out,
+    border-color 280ms ease-in-out,
+    color 280ms ease-in-out,
+    fill 280ms ease-in-out,
+    stroke 280ms ease-in-out,
+    opacity 280ms ease-in-out,
+    box-shadow 280ms ease-in-out,
+    transform 280ms ease-in-out !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
