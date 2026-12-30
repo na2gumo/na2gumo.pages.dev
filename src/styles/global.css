@@ -49,9 +49,10 @@
 
   --focus: #a78bfa;
 
-  --avatar-glow-1: #f9a8d4;
-  --avatar-glow-2: #a78bfa;
-  --avatar-glow-3: #22d3ee;
+  --avatar-glow-1: #b39286;
+  --avatar-glow-2: #835363;
+  --avatar-glow-3: #514148;
+  --bg-glow: 179, 146, 134;
 
   /* Desktop layout */
   --header-h: 72px;
@@ -74,7 +75,7 @@
 
   --avatar-size: 180px;
   --avatar-photo-size: 160px;
-  --avatar-blur: 46px;
+  --avatar-blur: 24px;
 
   --section-width: 720px;
   --links-height: 150px;
@@ -88,9 +89,9 @@
 
   --bg-photo-h: 792px;
   --bg-scrim-h: 792px;
-  --glow-size: 560px;
-  --glow-top: -16px;
-  --glow-left: calc(50% - 280px);
+  --glow-size: 120px;
+  --glow-top: calc(264px - var(--glow-size) / 2);
+  --glow-left: calc(50% - var(--glow-size) / 2);
 }
 
 :root[data-theme="light"] {
@@ -139,9 +140,10 @@
 
   --focus: #7c3aed;
 
-  --avatar-glow-1: #f472b6;
-  --avatar-glow-2: #8b5cf6;
-  --avatar-glow-3: #06b6d4;
+  --avatar-glow-1: #d6c5be;
+  --avatar-glow-2: #b08291;
+  --avatar-glow-3: #846a75;
+  --bg-glow: rgb(214, 197, 190);
 }
 
 @media (max-width: 767px) {
@@ -311,8 +313,8 @@ a {
 .bg-glow--dark {
   background: radial-gradient(
     circle closest-side,
-    rgba(168, 85, 247, 0.4) 0%,
-    rgba(168, 85, 247, 0) 100%
+    rgba(var(--bg-glow), 0.4) 0%,
+    rgba(var(--bg-glow), 0) 100%
   );
   opacity: 1;
 }
@@ -320,8 +322,8 @@ a {
 .bg-glow--light {
   background: radial-gradient(
     circle closest-side,
-    rgba(216, 180, 254, 0.5) 0%,
-    rgba(216, 180, 254, 0) 100%
+    rgba(var(--bg-glow), 0.5) 0%,
+    rgba(var(--bg-glow), 0) 100%
   );
   opacity: 0;
 }
@@ -499,12 +501,22 @@ a {
 }
 
 .avatar-glow__layer--dark {
-  background: linear-gradient(135deg, #f9a8d4 0%, #a78bfa 50%, #22d3ee 100%);
+  background: linear-gradient(
+    135deg,
+    var(--avatar-glow-1) 0%,
+    var(--avatar-glow-2) 50%,
+    var(--avatar-glow-3) 100%
+  );
   opacity: 1;
 }
 
 .avatar-glow__layer--light {
-  background: linear-gradient(135deg, #f472b6 0%, #8b5cf6 50%, #06b6d4 100%);
+  background: linear-gradient(
+    135deg,
+    var(--avatar-glow-1) 0%,
+    var(--avatar-glow-2) 50%,
+    var(--avatar-glow-3) 100%
+  );
   opacity: 0;
 }
 
