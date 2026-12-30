@@ -9,12 +9,14 @@ interface Props {
   title?: string;
   description?: string;
   path?: string;
+  centered?: boolean;
 }
 
 const {
   title = "なつぐも",
   description = "なつぐものプロフィールページ",
   path = "/",
+  centered = false,
 } = Astro.props;
 
 const pageTitle = path === "/" ? title : `${title} | なつぐも`;
@@ -64,7 +66,7 @@ const sourceUrl = "https://github.com/na2gumo/na2gumo.pages.dev";
         <ThemeToggle client:load />
       </header>
 
-      <main class="site-main">
+      <main class:list={["site-main", { "site-main--top": !centered }]}>
         <slot />
       </main>
 
