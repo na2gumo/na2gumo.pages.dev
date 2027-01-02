@@ -9,6 +9,7 @@
   --bg: #080510;
   --name: #ffffff;
   --aka: #d8c9f5;
+  --aka-label: #8a8a94;
   --section-label: #c4b5fd;
   --divider: rgba(255, 255, 255, 0.08);
   --header-fill: rgba(8, 5, 16, 0.88);
@@ -124,6 +125,7 @@
   --bg: #f4f8fb;
   --name: #16232e;
   --aka: #3c5568;
+  --aka-label: #3877cf;
   --section-label: #0ea5e9;
   --divider: rgba(22, 35, 46, 0.09);
   --header-fill: rgba(244, 248, 251, 0.88);
@@ -1017,6 +1019,20 @@ a {
   text-align: center;
 }
 
+.aka-label {
+  display: block;
+  margin: 0 0 2px;
+  padding: 0;
+  color: var(--aka-label);
+  font-family: var(--font-en);
+  font-size: calc(var(--aka-size) * 0.8);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  text-align: center;
+  text-transform: none;
+}
+
 /* Sections */
 
 .section {
@@ -1462,6 +1478,7 @@ html.page-typing .site-main astro-island .section--discord {
 .theme-dissolve .toggle-knob,
 .theme-dissolve .toggle-icon,
 .theme-dissolve .name,
+.theme-dissolve .aka-label,
 .theme-dissolve .aka,
 .theme-dissolve .section-label,
 .theme-dissolve .social-button,
