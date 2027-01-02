@@ -4,7 +4,6 @@ import { GamepadIcon } from "./icons";
 const DISCORD_ID = "1397732710600151110";
 const LANYARD_API = `https://api.lanyard.rest/v1/users/${DISCORD_ID}`;
 const LANYARD_SOCKET = "wss://api.lanyard.rest/socket";
-const FALLBACK_AVATAR = "/me.avif";
 
 type PresenceStatus = "online" | "idle" | "dnd" | "offline";
 
@@ -14,6 +13,9 @@ interface DiscordUser {
   global_name?: string | null;
   display_name?: string | null;
   avatar?: string | null;
+  avatar_decoration_data?: {
+    asset?: string | null;
+  } | null;
 }
 
 interface LanyardActivity {
@@ -95,7 +97,9 @@ function extractPresence(payload: unknown): LanyardData | null {
 
 export default function DiscordStatus() {
   const [data, setData] = useState<LanyardData | null>(null);
-  const [avatarSrc, setAvatarSrc] = useState(FALLBACK_AVATAR);
+  const [avatarSrc, setAvatarSrc] = useState<string | null>(null);
+  const [decorationSrc, setDecorationSrc] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let disposed = false;
@@ -108,6 +112,7 @@ export default function DiscordStatus() {
     const applyPresence = (next: LanyardData | null | undefined) => {
       if (disposed || !next || typeof next !== "object") return;
       setData(next);
+      setIsLoading(false);
 
       const user = next.discord_user;
       if (user?.avatar) {
@@ -118,6 +123,13 @@ export default function DiscordStatus() {
       } else if (user) {
         setAvatarSrc(`https://api.lanyard.rest/${DISCORD_ID}.png`);
       }
+
+      const decorationAsset = user?.avatar_decoration_data?.asset;
+      setDecorationSrc(
+        decorationAsset
+          ? `https://cdn.discordapp.com/avatar-decoration-presets/${decorationAsset}.png?passthrough=true&size=128`
+          : null,
+      );
     };
 
     fetch(LANYARD_API, {
@@ -132,6 +144,9 @@ export default function DiscordStatus() {
       })
       .catch(() => {
         // The WebSocket subscription below still has a chance to deliver state.
+      })
+      .finally(() => {
+        if (!disposed) setIsLoading(false);
       });
 
     const clearHeartbeat = () => {
@@ -251,6 +266,17 @@ export default function DiscordStatus() {
   }, []);
 
   const status = normalizeStatus(data?.discord_status);
+  const discordUser = data?.discord_user;
+  const displayName =
+    discordUser?.global_name?.trim() ||
+    discordUser?.display_name?.trim() ||
+    discordUser?.username?.trim();
+  const username = discordUser?.username?.trim();
+  const serviceName = displayName
+    ? username && username !== displayName
+      ? `${displayName} (${username})`
+      : displayName
+    : "Discord";
   const statusLabel = STATUS_LABELS[status];
   const activities = Array.isArray(data?.activities) ? data.activities : [];
 
@@ -269,41 +295,63 @@ export default function DiscordStatus() {
       <h2 className="section-label" id="discord-label">
         DISCORD STATUS
       </h2>
-      <div className="discord-card" data-status={status}>
-        <div className="discord-avatar">
-          <img
-            className="discord-avatar__photo"
-            src={avatarSrc}
-            alt=""
-            width={64}
-            height={64}
-            draggable={false}
-            onError={() => {
-              setAvatarSrc((current) =>
-                current === FALLBACK_AVATAR ? current : FALLBACK_AVATAR,
-              );
-            }}
-          />
-          <span className="presence-ring" aria-hidden="true">
-            <span className="presence-core" />
-          </span>
-        </div>
-        <div className="discord-info">
-          <span className="discord-service">Discord</span>
-          <div className="discord-status-row">
-            <span className="status-dot" aria-hidden="true">
-              <span className="status-dot__halo" />
-              <span className="status-dot__core" />
-            </span>
-            <span className="discord-status">{statusLabel}</span>
-          </div>
-          {activityText && (
-            <div className="discord-activity">
-              <GamepadIcon className="discord-activity__icon" />
-              <span className="discord-activity__text">{activityText}</span>
+      <div className="discord-card" data-status={status} aria-busy={isLoading}>
+        {isLoading ? (
+          <>
+            <div className="discord-avatar" aria-hidden="true">
+              <span className="skeleton discord-avatar__skeleton" />
             </div>
-          )}
-        </div>
+            <div
+              className="discord-info discord-info--skeleton"
+              aria-hidden="true"
+            >
+              <span className="skeleton skeleton--line skeleton--name" />
+              <span className="skeleton skeleton--line skeleton--status" />
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="discord-avatar">
+              {avatarSrc && (
+                <img
+                  className="discord-avatar__photo"
+                  src={avatarSrc}
+                  alt=""
+                  width={64}
+                  height={64}
+                  draggable={false}
+                  onError={() => setAvatarSrc(null)}
+                />
+              )}
+              {decorationSrc && (
+                <img
+                  className="discord-avatar__decoration"
+                  src={decorationSrc}
+                  alt=""
+                  width={80}
+                  height={80}
+                  draggable={false}
+                  onError={() => setDecorationSrc(null)}
+                />
+              )}
+              <span className="presence-ring" aria-hidden="true">
+                <span className="presence-core" />
+              </span>
+            </div>
+            <div className="discord-info">
+              <span className="discord-service">{serviceName}</span>
+              <div className="discord-status-row">
+                <span className="discord-status">{statusLabel}</span>
+              </div>
+              {activityText && (
+                <div className="discord-activity">
+                  <GamepadIcon className="discord-activity__icon" />
+                  <span className="discord-activity__text">{activityText}</span>
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

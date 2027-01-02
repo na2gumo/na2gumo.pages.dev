@@ -43,6 +43,8 @@
   --status-text: #f8fafc;
   --activity: #aeb5cb;
   --activity-icon: #a5b4fc;
+  --skeleton-base: rgba(255, 255, 255, 0.08);
+  --skeleton-highlight: rgba(255, 255, 255, 0.18);
 
   --about-text: #d6d3e8;
 
@@ -156,6 +158,8 @@
   --status-text: #16232e;
   --activity: #4d6475;
   --activity-icon: #2b7cb0;
+  --skeleton-base: rgba(22, 35, 46, 0.08);
+  --skeleton-highlight: rgba(22, 35, 46, 0.18);
 
   --about-text: #334c60;
 
@@ -1172,6 +1176,52 @@ a {
   height: var(--discord-avatar-size);
 }
 
+.skeleton {
+  display: block;
+  border-radius: 6px;
+  background-image: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s linear infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.discord-avatar__skeleton {
+  width: var(--discord-photo-size);
+  height: var(--discord-photo-size);
+  border-radius: 50%;
+}
+
+.discord-info--skeleton {
+  justify-content: center;
+  gap: 8px;
+}
+
+.skeleton--line {
+  height: 12px;
+}
+
+.skeleton--name {
+  width: min(140px, 55%);
+}
+
+.skeleton--status {
+  width: min(76px, 35%);
+  height: 16px;
+}
+
 .discord-avatar__photo {
   display: block;
   width: var(--discord-photo-size);
@@ -1181,6 +1231,19 @@ a {
   object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.discord-avatar__decoration {
+  position: absolute;
+  top: calc(var(--discord-photo-size) * -0.125);
+  left: calc(var(--discord-photo-size) * -0.125);
+  width: calc(var(--discord-photo-size) * 1.25);
+  height: calc(var(--discord-photo-size) * 1.25);
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  z-index: 1;
 }
 
 .presence-ring {
@@ -1194,6 +1257,7 @@ a {
   height: 20px;
   border-radius: 50%;
   background-color: var(--ring);
+  z-index: 2;
 }
 
 .presence-core {
@@ -1226,32 +1290,6 @@ a {
   align-items: center;
   gap: 8px;
   height: 24px;
-}
-
-.status-dot {
-  position: relative;
-  display: block;
-  flex: none;
-  width: 12px;
-  height: 12px;
-}
-
-.status-dot__halo {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background-color: var(--presence);
-  opacity: 0.25;
-}
-
-.status-dot__core {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--presence);
 }
 
 .discord-status {
@@ -1437,9 +1475,7 @@ html.page-typing .site-main astro-island .section--discord {
 .theme-dissolve .discord-activity__icon,
 .theme-dissolve .discord-activity__text,
 .theme-dissolve .presence-ring,
-.theme-dissolve .presence-core,
-.theme-dissolve .status-dot__halo,
-.theme-dissolve .status-dot__core {
+.theme-dissolve .presence-core {
   transition:
     background-color 280ms ease-in-out,
     border-color 280ms ease-in-out,
