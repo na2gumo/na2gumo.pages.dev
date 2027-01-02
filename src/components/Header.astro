@@ -65,10 +65,13 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 </div>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
-  const menu = document.querySelector<HTMLElement>("#mobile-menu");
+  const initHeader = () => {
+    const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+    const menu = document.querySelector<HTMLElement>("#mobile-menu");
+    if (!toggle || !menu) return;
+    if (toggle.dataset.menuReady === "true") return;
+    toggle.dataset.menuReady = "true";
 
-  if (toggle && menu) {
     const setOpen = (open: boolean) => {
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute(
@@ -86,20 +89,25 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
       link.addEventListener("click", () => setOpen(false));
     });
 
-    document.addEventListener("keydown", (event) => {
-      if (
-        event.key === "Escape" &&
-        toggle.getAttribute("aria-expanded") === "true"
-      ) {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-
     window
       .matchMedia("(min-width: 768px)")
       .addEventListener("change", (event) => {
         if (event.matches) setOpen(false);
       });
-  }
+  };
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+    const menu = document.querySelector<HTMLElement>("#mobile-menu");
+    if (!toggle || !menu || toggle.getAttribute("aria-expanded") !== "true") {
+      return;
+    }
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "メニューを開く");
+    menu.hidden = true;
+    toggle.focus();
+  });
+
+  document.addEventListener("astro:page-load", initHeader);
 </script>
