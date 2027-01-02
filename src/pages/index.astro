@@ -1,0 +1,89 @@
+---
+import DiscordStatus from "../components/DiscordStatus";
+import Icon from "../components/Icon.astro";
+import Layout from "../layouts/Layout.astro";
+
+const socials = [
+  {
+    label: "GitHub",
+    icon: "github",
+    href: "https://github.com/na2gumo",
+  },
+  {
+    label: "Discord",
+    icon: "discord",
+    href: "https://discord.com/channels/@me/1397732710600151110",
+  },
+  {
+    label: "Misskey",
+    icon: "misskey",
+    href: "https://mi.cbrx.io/@n2",
+  },
+  {
+    label: "X",
+    icon: "x",
+    href: "https://x.com/n2gm_vrc",
+  },
+] as const;
+---
+
+<Layout centered>
+  <section class="hero" aria-label="プロフィール">
+    <div class="avatar">
+      <div class="avatar-glow" aria-hidden="true">
+        <span class="avatar-glow__layer avatar-glow__layer--dark"></span>
+        <span class="avatar-glow__layer avatar-glow__layer--light"></span>
+      </div>
+      <img
+        class="avatar-photo avatar-photo--dark"
+        src="/me.avif"
+        alt="なつぐも"
+        width="160"
+        height="160"
+        draggable="false"
+      />
+      <img
+        class="avatar-photo avatar-photo--light"
+        src="/me-light.avif"
+        alt=""
+        width="160"
+        height="160"
+        draggable="false"
+      />
+    </div>
+    <h1 class="name">なつぐも</h1>
+    <p class="aka">
+      <span
+        class="aka-label"
+        style="display: block; margin: 0 0 2px; padding: 0; color: var(--aka-label); font-size: calc(var(--aka-size) * 0.8); line-height: 1.2; letter-spacing: 0.3px; font-weight: 500; text-transform: none;"
+        >also known as...</span
+      >na2gumo, na2zora
+    </p>
+  </section>
+
+  <section class="section section--links" aria-labelledby="links-label">
+    <h2 class="section-label" id="links-label">Links</h2>
+    <ul class="social-row">
+      {
+        socials.map((social) => (
+          <li class="social-item">
+            <a
+              class="social-link"
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${social.label} を新しいタブで開く`}
+            >
+              <span class="social-button">
+                <Icon name={social.icon} size={26} />
+              </span>
+              <span class="social-label">{social.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <DiscordStatus client:idle />
+</Layout>

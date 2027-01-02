@@ -1,0 +1,48 @@
+---
+import Icon from "../components/Icon.astro";
+import Layout from "../layouts/Layout.astro";
+
+const projects = [
+  {
+    repo: "na2gumo/na2gumo.pages.dev",
+    title: "このページ",
+    href: "https://github.com/na2gumo/na2gumo.pages.dev",
+  },
+  {
+    repo: "na2gumo/vrc_scripts",
+    title: "VRChat用スクリプト集",
+    href: "https://github.com/na2gumo/vrc_scripts",
+  },
+] as const;
+---
+
+<Layout title="Projects" description="なつぐものプロジェクト" path="/projects">
+  <section class="page-content page-content--wide" aria-labelledby="projects-title">
+    <h1 class="page-title" id="projects-title">Projects</h1>
+    <ul class="project-list">
+      {
+        projects.map((project) => (
+          <li>
+            <a
+              class="project-card"
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} を GitHub で開く`}
+            >
+              <span class="project-card__body">
+                <span class="project-card__repo">{project.repo}</span>
+                <span class="project-card__title">{project.title}</span>
+              </span>
+              <Icon
+                name="arrow-up-right"
+                size={18}
+                class="project-card__arrow"
+              />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>
