@@ -11,6 +11,7 @@
   --aka: #d8c9f5;
   --section-label: #c4b5fd;
   --divider: rgba(255, 255, 255, 0.08);
+  --header-fill: rgba(8, 5, 16, 0.88);
   --header-border: rgba(255, 255, 255, 0.08);
   --footer-border: rgba(255, 255, 255, 0.08);
 
@@ -57,8 +58,7 @@
   --nav-link: #d6d3e8;
   --nav-link-hover: #ffffff;
   --nav-link-active: #c4b5fd;
-  --nav-hover-fill: rgba(255, 255, 255, 0.07);
-  --nav-active-fill: rgba(196, 181, 253, 0.12);
+  --nav-active-glow: rgba(196, 181, 253, 0.55);
   --menu-fill: rgba(12, 8, 22, 0.92);
   --menu-stroke: rgba(255, 255, 255, 0.1);
   --menu-link: #e2e8f0;
@@ -124,8 +124,9 @@
   --bg: #f4f8fb;
   --name: #16232e;
   --aka: #3c5568;
-  --section-label: #2b7cb0;
+  --section-label: #0ea5e9;
   --divider: rgba(22, 35, 46, 0.09);
+  --header-fill: rgba(244, 248, 251, 0.88);
   --header-border: rgba(22, 35, 46, 0.09);
   --footer-border: rgba(22, 35, 46, 0.09);
 
@@ -154,10 +155,10 @@
   --presence-dnd: #dc2626;
   --presence-offline: #64748b;
 
-  --service: #2b7cb0;
+  --service: #0ea5e9;
   --status-text: #16232e;
   --activity: #4d6475;
-  --activity-icon: #2b7cb0;
+  --activity-icon: #0ea5e9;
   --skeleton-base: rgba(22, 35, 46, 0.08);
   --skeleton-highlight: rgba(22, 35, 46, 0.18);
 
@@ -167,13 +168,12 @@
   --footer-link: #24455d;
   --footer-icon: #24455d;
 
-  --focus: #3892c4;
+  --focus: #0ea5e9;
 
-  --nav-link: #3c5568;
+  --nav-link: #33475b;
   --nav-link-hover: #16232e;
-  --nav-link-active: #2b7cb0;
-  --nav-hover-fill: rgba(43, 124, 176, 0.07);
-  --nav-active-fill: rgba(43, 124, 176, 0.12);
+  --nav-link-active: #0ea5e9;
+  --nav-active-glow: rgba(14, 165, 233, 0.45);
   --menu-fill: rgba(244, 248, 251, 0.94);
   --menu-stroke: rgba(43, 124, 176, 0.14);
   --menu-link: #334c60;
@@ -445,6 +445,7 @@ a {
   height: var(--header-h);
   padding: 1px var(--header-pad-x) 0;
   border-bottom: 1px solid var(--header-border);
+  background-color: var(--header-fill);
 }
 
 .site-footer {
@@ -504,19 +505,16 @@ a {
   letter-spacing: 0.6px;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
+  transition: color 180ms ease;
 }
 
 .site-nav__link:hover {
-  background-color: var(--nav-hover-fill);
   color: var(--nav-link-hover);
 }
 
 .site-nav__link[aria-current="page"] {
-  background-color: var(--nav-active-fill);
   color: var(--nav-link-active);
+  text-shadow: 0 0 8px var(--nav-active-glow);
 }
 
 .menu-toggle {
@@ -638,12 +636,12 @@ a {
   }
 
   .mobile-menu__link:hover {
-    background-color: var(--nav-hover-fill);
+    color: var(--nav-link-hover);
   }
 
   .mobile-menu__link[aria-current="page"] {
-    background-color: var(--nav-active-fill);
     color: var(--nav-link-active);
+    text-shadow: 0 0 8px var(--nav-active-glow);
   }
 }
 
@@ -1484,6 +1482,7 @@ html.page-typing .site-main astro-island .section--discord {
     stroke 280ms ease-in-out,
     opacity 280ms ease-in-out,
     box-shadow 280ms ease-in-out,
+    text-shadow 280ms ease-in-out,
     transform 280ms ease-in-out !important;
 }
 
